@@ -1,0 +1,320 @@
+"use client";
+import Image from "next/image";
+import React, { useState, useEffect } from "react";
+import CategorySidebar from "./CategorySidebar";
+import NotFound from "@/components/common/NotFound";
+import ErrorBoundary from '@/components/common/ErrorBoundary';
+import Loader from "../common/Loader";
+import LexicalViewer from "@/components/common/LexicalViewer";import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+type data = any;
+
+export default function CatProductItems(props: any) {
+  const pathname = usePathname();
+
+  const [showSidebar, setShowSidebar] = useState(false);
+  useEffect(() => {
+    if (showSidebar) {
+      document.body.classList.add("overflow-hidden");
+    } else {
+      document.body.classList.remove("overflow-hidden");
+    }
+    return () => {
+      document.body.classList.remove("overflow-hidden");
+    };
+  }, [showSidebar]);
+
+  return (
+    <section className="bg-white w-full relative">
+      {/* Header Section */}
+      <div className="flex bg-[#F5F5F5] border border-[#FF9599] p-3 flex-row justify-between items-center gap-4 mb-6 max-lg:flex-col max-lg:py-7 max-lg:px-5 max-lg:sticky max-lg:z-[39] top-[77.78px] z-25">
+        <div className="relative w-full xl:w-[650px] lg:w-[350px]">
+          <input
+            type="text"
+            placeholder="Search"
+            value={props?.search}
+            onChange={(e) => {
+              props?.filterHandler({ search: e.target.value });
+            }}
+            className="w-full bg-white border border-[#B5B5B5] pl-4 pr-[70px] py-4 h-[58px] text-base font-semibold max-md:text-[12px] max-md:h-[48px] focus:outline-none"
+          />
+          {props?.isLoading ? (
+            <button className="absolute right-0 top-0 bg-[#EE1C25] w-[58px] h-[58px] text-center cursor-pointer max-md:h-[48px] max-md:w-[48px] group">
+              <Image
+                src="/images/spinner-ic.svg"
+                alt="search"
+                width={28}
+                height={28}
+                className="mx-auto animate-spin"
+                priority
+              />
+            </button>
+          ) : props?.search == "" ? (
+            <button className="absolute right-0 top-0 bg-[#EE1C25] w-[58px] h-[58px] text-center cursor-pointer max-md:h-[48px] max-md:w-[48px] group">
+              <Image
+                src="/images/search_icon_white.svg"
+                alt="search"
+                width={28}
+                height={28}
+                className="mx-auto"
+                priority
+              />
+            </button>
+          ) : (
+            <button
+              onClick={() => props?.resetHandler("SEARCH")}
+              className="absolute right-0 top-0 bg-[#EE1C25] w-[58px] h-[58px] text-center cursor-pointer max-md:h-[48px] max-md:w-[48px] group"
+            >
+              <Image
+                src="/images/cross-icon-main.svg"
+                alt="search"
+                width={28}
+                height={28}
+                className="mx-auto transform rotate-0 transition duration-300 group-hover:rotate-90"
+                priority
+              />
+            </button>
+          )}
+        </div>
+        <div className="flex items-center justify-between max-lg:w-full">
+          <p className="text-sm text-gray-600 font-medium max-md:text-[10px]">
+            Showing 1 - {props?.data?.length} of {props?.length} results
+          </p>
+          <button
+            className="items-center gap-1 text-[12px] text-black font-medium max-lg:flex hidden"
+            onClick={() => setShowSidebar(true)}
+          >
+            Filter
+            <Image
+              src="/images/filter-ic.svg"
+              alt="Filter"
+              width={20}
+              height={20}
+              priority
+            />
+          </button>
+        </div>
+      </div>
+
+      {props?.isLoading ? (
+        <Loader />
+      ) : props?.data?.length > 0 ? (
+        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-4 max-md:gap-2 max-lg:px-5">
+          {props?.data?.map((product: any, index: number) => (
+            <div
+              key={index}
+              className={`${product?.size === "large" ? "row-span-2 min-h-[700px] max-md:min-h-[360px]" : "row-span-1 min-h-[350px] max-md:min-h-[180px]"} bg-black text-white relative overflow-hidden`}
+            >
+              {product?.tag && (
+                <div
+                  className={`absolute top-0 right-0 text-[12px] max-md:text-[7px] font-bold z-20 px-3 py-2 max-md:px-1 max-md:py-1 ${product?.tag === "NEW LAUNCH" ? "bg-[#FDBA12] text-black" : "bg-[#747474] text-white"}`}
+                >
+                  {product?.tag}
+                </div>
+              )}
+
+              <div className="p-0 flex flex-col h-full overflow-hidden relative group transition-all duration-300">
+                <div className="pt-9 max-2xl:pt-7 max-md:pt-5 px-4 relative z-20 min-h-[80px] max-lg:min-h-0">
+                  <h3 className="text-[22px] max-xl:text-[20px] max-LG:text-[18px] font-bold text-[#EE1C25] max-md:text-[14px] max-sm:text-[11px] leading-none">
+                    {product?.title}
+                  </h3>
+                </div>
+                <div className="pt-0 h-full relative z-20 flex flex-wrap justify-center items-end pb-[10px]">
+                  <div
+                    className={`flex justify-center px-4 items-center ${product?.size === "large"
+                      ? "h-[calc(100%_-_75px)] max-md:h-auto"
+                      : "h-[234px] max-2xl:h-[170px]"
+                      } w-full py-[28px] max-md:h-[80px] max-md:py-[15px] group-hover:scale-120 transition-transform duration-500`}
+                  >
+                    {product?.mediafile?.url && (
+                      <Image
+                        src={product?.mediafile?.url}
+                        alt={product?.mediafile?.alt}
+                        width={160}
+                        height={196}
+                        className={`object-contain relative z-10 ${product?.size === "large"
+                          ? "w-full"
+                          : "max-md:w-[70px] w-[150px]"
+                          }`}
+                        priority
+                      />
+                    )}
+                  </div>
+                  <div
+                    className={`w-full flex gap-4 px-4 max-md:gap-2 max-md:px-2 max-lg:pb-2 max-md:pb-0 items-start ${product?.specs?.length === 1 ? "justify-center" : product?.specs?.length === 2 ? "justify-around" : "justify-between"}`}
+                  >
+                    {product?.specs?.map((spec: any, idx: number) => (
+                      <div
+                        key={idx}
+                        className="flex items-center flex-col gap-1 w-1/3"
+                      >
+                        {spec?.icon?.url && (
+                          <Image
+                            src={spec?.icon?.url}
+                            alt={spec?.icon?.alt}
+                            width={28}
+                            height={28}
+                            className="object-contain max-md:w-[20px] max-md:h-[20px]"
+                            priority
+                          />
+                        )}
+                        <span className="text-center text-[14px] max-2xl:text-[12px] max-md:text-[10px] leading-none product_wieght text-[#000]">
+                          <LexicalViewer value={spec?.label} />
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="px-0 opacity-0 translate-y-9 group-hover:opacity-100 max-lg:hidden group-hover:translate-y-0 transition-all duration-500 ease-in-out absolute left-0 right-0 bottom-0">
+                    <Link
+                      target={'_self'}
+                      href={`${pathname}/${product?.slug}`}
+                      className="bg-[#EE1C25] backdrop-blur-md w-full flex items-center gap-4 justify-center z-10 text-white text-base px-6 py-6 absolute -bottom-[0px] cursor-pointer font-semibold max-md:px-2"
+                    >
+                      Explore More
+                      <Image
+                        priority
+                        alt="move-right-white"
+                        src="/images/move-right-white.svg"
+                        width={30}
+                        height={10}
+                      />
+                    </Link>
+                  </div>
+                </div>
+                <span className="absolute top-0 left-0 z-10 w-full bottom-0">
+                  {product?.size === "large" ? (
+                    <Image
+                      priority
+                      src="/images/product_bg.jpg"
+                      alt="product_bg_cat"
+                      className="w-full h-full object-cover"
+                      fill
+                      quality={100}
+                    />
+                  ) : (
+                    <Image
+                      priority
+                      src="/images/product_bg.jpg"
+                      alt="product_bg_cat"
+                      className="w-full h-full object-cover"
+                      fill
+                      quality={100}
+                    />
+                  )}
+                </span>
+                <Link
+                  target={'_self'}
+                  href={`${pathname}/${product?.slug}`}
+                  className="w-full z-30 absolute inset-0 cursor-pointer text-[0px] hidden max-xl:block"
+                >
+                  Explore More
+                </Link>
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <NotFound />
+      )}
+
+      {/* Load More Button */}
+      {props?.isLoadMore ? (
+        <div className="flex justify-center mt-4">
+          <Image
+            src="/images/red-spinner-ic.svg"
+            alt="Logo"
+            width={55}
+            height={40}
+            className="relative z-10 animate-spin"
+            priority
+          />
+        </div>
+      ) : (
+        !props?.isLoading && props?.loadMore && (
+          <div className="flex justify-center mt-4">
+            <button
+              className="text-red-600 flex gap-2 items-center cursor-pointer font-semibold"
+              onClick={props?.handleLoadMore}
+            >
+              <Image
+                priority
+                src="/images/load_right.svg"
+                alt="load_right"
+                width={30}
+                height={10}
+              />
+              Load More
+              <Image
+                priority
+                src="/images/load_left.svg"
+                alt="load_left"
+                width={30}
+                height={10}
+              />
+            </button>
+          </div>
+        )
+      )}
+
+      {/* Mobile Filter Sidebar */}
+      <>
+        {/* Overlay */}
+        <div
+          className={`fixed inset-0 bg-black/40 backdrop-blur-sm z-[50] transition-opacity duration-300 ease-in-out ${showSidebar ? "opacity-100 visible" : "opacity-0 invisible"} max-lg:block hidden`}
+          onClick={() => setShowSidebar(false)}
+        ></div>
+
+        {/* Sidebar */}
+        <div
+          className={`fixed bottom-0 left-0 right- z-[55] w-full transition-transform duration-500 ease-in-out transform max-lg:block hidden pt-[30px] ${showSidebar ? "translate-y-0" : "translate-y-full"}`}
+        >
+          <div className="flex p-2 absolute right-5 top-0 bg-[#fb2c36] h-[30px] w-[30px] items-center justify-center">
+            <button
+              onClick={() => setShowSidebar(false)}
+              className="text-white text-sm font-semibold leading-0"
+            >
+              ✕
+            </button>
+          </div>
+          <ErrorBoundary>
+            <CategorySidebar
+              chargeFilter={props?.chargeFilter}
+              materialFilter={props?.materialFilter}
+              sizeFilter={props?.sizeFilter}
+              SubSegmentFilter={props?.SubSegmentFilter}
+              RechageLanternFilter={props?.RechageLanternFilter}
+              // Filter Name
+              brandName={props?.brandName}
+              chargeName={props?.chargeName}
+              subSegmentName={props?.subSegmentName}
+              materialName={props?.materialName}
+              sizeName={props?.sizeName}
+              rechargeableLanterName={props?.rechargeableLanterName}
+              // Filter Options List
+              brandList={props?.brandList}
+              chargeList={props?.chargeList}
+              subSegmentList={props?.subSegmentList}
+              materialList={props?.materialList}
+              sizeList={props?.sizeList}
+              rechargeableLanternList={props?.rechargeableLanternList}
+
+              // Basic Filters & Condtions
+              filterHandler={props?.filterHandler}
+              resetHandler={props?.resetHandler}
+              // Stored Values
+              brand={props?.brand}
+              chargingType={props?.chargingType}
+              subSegmentType={props?.subSegmentType}
+              material={props?.material}
+              size={props?.size}
+              rechargeLantern={props?.rechargeLantern}
+              search={props?.search}
+              showClearAll={props?.showClearAll}
+            />
+          </ErrorBoundary>
+        </div>
+      </>
+    </section>
+  );
+}
