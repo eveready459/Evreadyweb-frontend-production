@@ -646,9 +646,9 @@ export async function getMosquitoRacquetLiquidVaporiserPage() {
 }
 
 // Liquid Vapouriser Category Page
-export async function getLiquidVapouriserCategoryPage() {
+export async function getLiquidVapouriserPage() {
   try {
-    const res = await axiosInstance("/liquidVaporiserCategoryPage/live", {
+    const res = await axiosInstance("/liquidVaporiserPage/live", {
       method: "GET",
       headers: {
         Authorization: `Bearer ${process.env.ACCESS_KEY}`,
@@ -1444,36 +1444,6 @@ export async function getMobileAccessoriesPowerBanksPage() {
   }
 }
 
-export async function getMobileAccessoriesDailyCarryPage() {
-  try {
-    const res = await axiosInstance("/dailyCarryPage/live", {
-      method: "GET",
-      headers: {
-        Authorization: `Bearer ${process.env.ACCESS_KEY}`,
-      },
-    });
-    return res.data;
-  } catch (error: any) {
-    throw new Error(
-      `Failed to fetch Mobile Accessories Daily Carry Page: ${error}`,
-    );
-  }
-}
-
-export async function getAboutDummyPage() {
-  try {
-    const res = await axiosInstance("/AboutDummy/live", {
-      method: "GET",
-      headers: {
-        Authorization: `Bearer ${process.env.ACCESS_KEY}`,
-      },
-    });
-    return res.data;
-  } catch (error: any) {
-    throw new Error(`Failed to fetch About Dummy Page: ${error}`);
-  }
-}
-
 // Get Home Electrical pages
 
 export async function getHomeElectricalPage() {
@@ -1704,6 +1674,34 @@ export async function liquidVaporiser({
   }
 }
 
+// Liquid Vaporiser Multi Language Page
+
+export async function liquidVaporiserMultiLanguagePages({
+  search,
+  locale,
+}: {
+  search: string;
+  locale: string;
+}) {
+  try {
+    const res = await axiosInstance(
+      `/liquidVaporiserMultiLanguagePage/live?locale=${locale}&search=${search}`,
+      {
+        headers: {
+          Authorization: `Bearer ${process.env.ACCESS_KEY}`,
+          "Content-Type": "application/json",
+        },
+      },
+    );
+
+    return res.data;
+  } catch (error) {
+    console.error("Error fetching Liquid Vapouriser Product Details:", error);
+    return null;
+  }
+}
+
+
 // Privacy Policy Page
 export async function getPrivacyPolicyPage() {
   try {
@@ -1716,20 +1714,5 @@ export async function getPrivacyPolicyPage() {
     return res.data;
   } catch (error) {
     throw new Error(`Failed to fetch Privacy Policy Page Details: ${error}`);
-  }
-}
-
-
-//Dummy Talent Route
-
-export async function getDummyTalentPage() {
-  try {
-    const res = await axiosInstance("/dummyTalent", {
-      method: "GET",
-    
-    });
-    return res;
-  } catch (error: any) {
-    throw new Error(`Failed to fetch Appliances Sub Page: ${error}`);
   }
 }

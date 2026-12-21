@@ -1,9 +1,9 @@
 "use client";
 import Image from "next/image";
 import { useState, useEffect } from "react";
-import { usePathname, useRouter } from 'next/navigation'
+import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
-import { liquidVaporiser } from "@/lib/api/api.service";
+import { liquidVaporiserMultiLanguagePages } from "@/lib/api/api.service";
 
 const socialLinks = [
   {
@@ -32,123 +32,136 @@ const socialLinks = [
     icon: "/images/x-twitter-brands-solid-full.svg",
   },
 ];
-type Lang = "en" | "hi" | 'ml' | 'ta' | 'te' | 'kn';
+type Lang = "en" | "hi" | "ml" | "ta" | "te" | "kn";
 
 type ContentType = {
-  chemical_composition: string,
-  chemical_composition_heading: string,
-  recommendation: string,
-  direction_for_use: string,
-  storage: string,
-  disposal_of_container: string,
-  precautions: string,
-  systoms_of_poisoning: string,
-  first_aid: string,
-  antidote: string,
-  caution: string,
-  symbol: string,
-  gtin: string,
-  batchno: string,
-  manufacturingDate: string,
-  expiryDate: string,
-  expiryDateValue: string,
-  marketedBy: string,
-  manufacturing_address: string,
-  registration_certificate: string,
-  pictograms: string,
-  toll_free_number: string,
-  email: string,
-  website: string
+  chemical_composition: string;
+  chemical_composition_heading: string;
+  recommendation: string;
+  direction_for_use: string;
+  storage: string;
+  disposal_of_container: string;
+  precautions: string;
+  systoms_of_poisoning: string;
+  first_aid: string;
+  antidote: string;
+  caution: string;
+  symbol: string;
+  gtin: string;
+  batchno: string;
+  manufacturingDate: string;
+  expiryDate: string;
+  expiryDateValue: string;
+  marketedBy: string;
+  manufacturing_address: string;
+  registration_certificate: string;
+  pictograms: string;
+  toll_free_number: string;
+  email: string;
+  website: string;
 };
 
 export type ProductionDetail = {
-  gtin: number
-  batchNumber: string
-  date: number
-  id: string
-}
+  gtin: number;
+  batchNumber: string;
+  date: number;
+  id: string;
+};
 
 export type SlugItem = {
-  value: string
-  id: string
-}
+  value: string;
+  id: string;
+};
 
 export interface LiquidVapouriserData {
-  id: string
-  createdAt: string
-  updatedAt: string
-  published: 'draft' | 'published'
+  id: string;
+  createdAt: string;
+  updatedAt: string;
+  published: "draft" | "published";
 
   Headings: {
-    heading: string
-    subHeading: string
-  }
+    heading: string;
+    subHeading: string;
+  };
 
   chemicalComposition: {
-    leftContent: string
-    rightContent: string
-    id: string
-  }[]
+    leftContent: string;
+    rightContent: string;
+    id: string;
+  }[];
 
-  recommendataion: string
-  directionsToUse: string
-  storage: string
+  recommendataion: string;
+  directionsToUse: string;
+  storage: string;
 
   FirstAidPoints: {
-    points: string
-    id: string
-  }[]
+    points: string;
+    id: string;
+  }[];
 
   disposalOfContainers: {
-    disposalPoints: string
-    id: string
-  }[]
-  marketedBy: string
+    disposalPoints: string;
+    id: string;
+  }[];
+  marketedBy: string;
   precautions: {
-    precautionsPoints: string
-    id: string
-  }[]
+    precautionsPoints: string;
+    id: string;
+  }[];
 
-  symptomsOfPoisoning: string
-  antidoteDetails: string
-  caution: string
+  symptomsOfPoisoning: string;
+  antidoteDetails: string;
+  caution: string;
   address: {
     manufacturingAddress: {
-      manufacturingAddressOne: string,
-      manufacturingAddressTwo: string,
-      manufacturingAddressThree: string,
-      manufacturingAddressFour: string
-    },
+      manufacturingAddressOne: string;
+      manufacturingAddressTwo: string;
+      manufacturingAddressThree: string;
+      manufacturingAddressFour: string;
+    };
     registrationCertificateNo: {
-      registrationCertificateNoOne: string,
-      registrationCertificateNoTwo: string,
-      registrationCertificateNoThree: string
-    }
-  },
-  expiryDate: string
+      registrationCertificateNoOne: string;
+      registrationCertificateNoTwo: string;
+      registrationCertificateNoThree: string;
+    };
+  };
+  expiryDate: string;
 
   pictogramImage: {
-    url: string,
-    alt: string
-  }
+    url: string;
+    alt: string;
+  };
   basicDetails: {
-    tollFreeNumber: number,
-    email: string,
-    url: string
-  }
+    tollFreeNumber: number;
+    email: string;
+    url: string;
+  };
 
-  productionDetails: ProductionDetail[]
+  productionDetails: ProductionDetail[];
 
-  slug: SlugItem[]
+  slug: SlugItem[];
+}
+
+export interface ProductManufacturingDetail {
+  gtin: number;
+  batchNumber: string;
+  date: number;
+  address: {
+    manufacturingAddress: string;
+    registrationCertificateNoDetails: string;
+  };
 }
 
 export default function GoodknightFlashDetails() {
-  const pathname = usePathname()
-  const router = useRouter()
-  const [liquidVapouriserdata, setLiquidVapouriserData] = useState<LiquidVapouriserData>();
+  const pathname = usePathname();
+  const router = useRouter();
+  const [liquidVapouriserdata, setLiquidVapouriserData] =
+    useState<LiquidVapouriserData>();
   const [gtin, setGtin] = useState<string>("");
   const [date, setDate] = useState<string>("");
-  const [batch, setBatch] = useState<string>("")
+  const [batch, setBatch] = useState<string>("");
+  const [manufacturingSite, setManufacturingSite] = useState<string>("");
+  const [registrationNo, setRegistrationNo] = useState<string>("");
 
   const [lang, setLang] = useState<Lang>("en");
   const content: Record<Lang, ContentType> = {
@@ -308,49 +321,108 @@ export default function GoodknightFlashDetails() {
       email: "ಇಮೇಲ್",
       website: "ವೆಬ್‌ಸೈಟ್",
     },
-  }
+  };
 
   const data = content[lang];
 
-
   useEffect(() => {
+    let isCancelled = false;
 
     const fetchData = async () => {
+      try {
+        // Reset previous values
+        setManufacturingSite("");
+        setRegistrationNo("");
 
-      if (!pathname) return
+        if (!pathname) return;
 
-      const paths = pathname.split('/')
+        const paths = pathname.split("/");
+        const slugWithPrefix = paths[2];
 
-      const slugWithPrefix = paths[2] // liquid-vaporisers-8901691027371-0226-DC001
+        if (!slugWithPrefix) {
+          router.replace("/not-found");
+          return;
+        }
 
-      if (!slugWithPrefix) {
-        router.replace('/not-found')
-        return
+        const slug = slugWithPrefix.replace(/^liquid-vaporisers-/, "");
+
+        const isValid = /^\d{13}-\d{4}-[A-Za-z0-9]+$/.test(slug);
+
+        if (!isValid) {
+          router.replace("/not-found");
+          return;
+        }
+
+        const [gtin, manufacturingDate, batch] = slug.split("-");
+
+        setGtin(gtin);
+        setDate(manufacturingDate);
+        setBatch(batch);
+
+        const response = await liquidVaporiserMultiLanguagePages({
+          search: slug,
+          locale: lang || "en",
+        });
+
+        if (isCancelled) return;
+
+        if (!response?.status) {
+          router.replace("/not-found");
+          return;
+        }
+
+        const data = response.data;
+
+        setLiquidVapouriserData(data);
+
+        const productionDetails = data?.productionDetails ?? [];
+
+        if (productionDetails.length === 0) {
+          router.replace("/not-found");
+          return;
+        }
+
+        // Find all matching records
+        const matches = productionDetails.filter(
+          (item: ProductManufacturingDetail) => {
+            return (
+              String(item.gtin).trim() === gtin.trim() &&
+              item.batchNumber?.trim().toUpperCase() ===
+              batch.trim().toUpperCase() &&
+              String(item.date).padStart(4, "0") === manufacturingDate
+            );
+          },
+        );
+
+        if (matches.length === 0) {
+          router.replace("/not-found");
+          return;
+        }
+
+        // Prefer the record that has an address
+        const found = matches.find((item: any) => item.address) ?? matches[0];
+
+        setManufacturingSite(found.address?.manufacturingAddress ?? "");
+        setRegistrationNo(
+          found.address?.registrationCertificateNoDetails ?? "",
+        );
+
+        console.log("Matched Record:", found);
+      } catch (error) {
+        console.error("Error fetching liquid vaporiser data:", error);
+
+        if (!isCancelled) {
+          router.replace("/not-found");
+        }
       }
-      const slug = slugWithPrefix.replace(/^liquid-vaporisers-/, '')
+    };
 
-      const [gtin, manufacturingDate, batch] = slug.split('-')
-      setGtin(gtin);
-      setDate(manufacturingDate);
-      setBatch(batch)
-
-      const isValid = /^\d{13}-\d{4}-[A-Za-z0-9]+$/.test(slug)
-
-      if (!isValid) {
-        router.replace('not-found')
-        return
-      }
-
-      const Response = await liquidVaporiser({ search: slug.toString(), locale: lang || 'en' });
-      if (Response.status) {
-        setLiquidVapouriserData(Response.data)
-      } else {
-        router.replace('/not-found')
-      }
-    }
     fetchData();
 
-  }, [pathname, lang])
+    return () => {
+      isCancelled = true;
+    };
+  }, [pathname, lang, router]);
 
   return (
     <div className="py-[60px] pr-[50px] pl-[160px] max-md:px-5 max-md:pb-5">
@@ -422,12 +494,18 @@ export default function GoodknightFlashDetails() {
       <div className="flex gap-10 max-lg:flex-wrap">
         {/* Left Section */}
         <div className="w-[55%] max-lg:w-full">
-          <h1 className="text-4xl font-extrabold mb-4 max-md:text-[26px]">{liquidVapouriserdata?.Headings?.heading}</h1>
+          <h1 className="text-4xl font-extrabold mb-4 max-md:text-[26px]">
+            {liquidVapouriserdata?.Headings?.heading}
+          </h1>
 
-          <h2 className="font-bold text-lg mb-6">{liquidVapouriserdata?.Headings?.subHeading}</h2>
+          <h2 className="font-bold text-lg mb-6">
+            {liquidVapouriserdata?.Headings?.subHeading}
+          </h2>
 
           <div className="w-full overflow-x-auto mt-2 mb-8">
-            <h3 className="text-[#474747] text-base font-bold leading-[128%] mb-2.5">{data?.chemical_composition}</h3>
+            <h3 className="text-[#474747] text-base font-bold leading-[128%] mb-2.5">
+              {data?.chemical_composition}
+            </h3>
             <table className="w-full border-collapse text-left border border-[#cccccc] text-sm md:text-base">
               <thead>
                 <tr className="bg-[#e5e5e5]">
@@ -440,95 +518,149 @@ export default function GoodknightFlashDetails() {
                 </tr>
               </thead>
               <tbody>
-                {
-                  liquidVapouriserdata?.chemicalComposition.map((item: {
-                    leftContent: string
-                    rightContent: string
-                    id: string
-                  }, index: number) => (
+                {liquidVapouriserdata?.chemicalComposition.map(
+                  (
+                    item: {
+                      leftContent: string;
+                      rightContent: string;
+                      id: string;
+                    },
+                    index: number,
+                  ) => (
                     <tr key={index} className="bg-white">
-                      <td className={liquidVapouriserdata?.chemicalComposition.length - 1 == index ? "text-sm px-4 py-3 w-3/5 font-bold text-[#474747] border-r border-b border-[#cccccc]" : "text-sm px-4 py-3 w-3/5 text-[#474747] border-r border-b border-[#cccccc]"}>
+                      <td
+                        className={
+                          liquidVapouriserdata?.chemicalComposition.length -
+                            1 ==
+                            index
+                            ? "text-sm px-4 py-3 w-3/5 font-bold text-[#474747] border-r border-b border-[#cccccc]"
+                            : "text-sm px-4 py-3 w-3/5 text-[#474747] border-r border-b border-[#cccccc]"
+                        }
+                      >
                         {item?.leftContent}
                       </td>
-                      <td className={liquidVapouriserdata?.chemicalComposition.length - 1 == index ? "text-sm px-4 py-3 w-2/5 font-bold text-[#474747] border-b border-[#cccccc]" : "text-sm px-4 py-3 w-2/5 text-[#474747] border-b border-[#cccccc]"}>
+                      <td
+                        className={
+                          liquidVapouriserdata?.chemicalComposition.length -
+                            1 ==
+                            index
+                            ? "text-sm px-4 py-3 w-2/5 font-bold text-[#474747] border-b border-[#cccccc]"
+                            : "text-sm px-4 py-3 w-2/5 text-[#474747] border-b border-[#cccccc]"
+                        }
+                      >
                         {item?.rightContent}
                       </td>
                     </tr>
-                  ))
-                }
+                  ),
+                )}
               </tbody>
             </table>
           </div>
           <div className="flex flex-col mb-8">
-            <h3 className="text-[#474747] text-base font-bold leading-[128%] mb-2">{data?.recommendation}:</h3>
-            <p className="text-[#474747] text-sm font-normal leading-[168%]">{liquidVapouriserdata?.recommendataion}</p>
+            <h3 className="text-[#474747] text-base font-bold leading-[128%] mb-2">
+              {data?.recommendation}:
+            </h3>
+            <p className="text-[#474747] text-sm font-normal leading-[168%]">
+              {liquidVapouriserdata?.recommendataion}
+            </p>
           </div>
           <div className="flex flex-col mb-8">
-            <h3 className="text-[#474747] text-base font-bold leading-[128%] mb-2">{data?.direction_for_use}:</h3>
+            <h3 className="text-[#474747] text-base font-bold leading-[128%] mb-2">
+              {data?.direction_for_use}:
+            </h3>
             <p className="text-[#474747] text-sm font-normal leading-[168%]">
               {liquidVapouriserdata?.directionsToUse}
             </p>
           </div>
           <div className="flex flex-col mb-8">
-            <h3 className="text-[#474747] text-base font-bold leading-[128%] mb-2">{data?.storage}:</h3>
+            <h3 className="text-[#474747] text-base font-bold leading-[128%] mb-2">
+              {data?.storage}:
+            </h3>
             <p className="text-[#474747] text-sm font-normal leading-[168%]">
               {liquidVapouriserdata?.storage}
             </p>
           </div>
           <div className="flex flex-col mb-8">
-            <h3 className="text-[#474747] text-base font-bold leading-[168%] mb-2">{data?.disposal_of_container}:</h3>
+            <h3 className="text-[#474747] text-base font-bold leading-[168%] mb-2">
+              {data?.disposal_of_container}:
+            </h3>
             <ol className="list-decimal ml-4">
-              {liquidVapouriserdata?.disposalOfContainers.map((item: { disposalPoints: string }, index: number) => (
-                <li key={index} className="text-[#474747] text-sm font-normal leading-[168%] mb-1">{item?.disposalPoints}</li>
-              ))}
+              {liquidVapouriserdata?.disposalOfContainers.map(
+                (item: { disposalPoints: string }, index: number) => (
+                  <li
+                    key={index}
+                    className="text-[#474747] text-sm font-normal leading-[168%] mb-1"
+                  >
+                    {item?.disposalPoints}
+                  </li>
+                ),
+              )}
             </ol>
           </div>
 
           <div className="flex flex-col mb-8">
-            <h3 className="text-[#474747] text-base font-bold leading-[168%] mb-2">{data?.precautions}:</h3>
+            <h3 className="text-[#474747] text-base font-bold leading-[168%] mb-2">
+              {data?.precautions}:
+            </h3>
             <ol className="list-decimal ml-4">
-              {
-                liquidVapouriserdata?.precautions.map((item: { precautionsPoints: string }, index: number) => (
-                  <li key={index} className="text-[#474747] text-sm font-normal leading-[168%] mb-1">
+              {liquidVapouriserdata?.precautions.map(
+                (item: { precautionsPoints: string }, index: number) => (
+                  <li
+                    key={index}
+                    className="text-[#474747] text-sm font-normal leading-[168%] mb-1"
+                  >
                     {item?.precautionsPoints}
                   </li>
-                ))
-              }
+                ),
+              )}
             </ol>
           </div>
 
           <div className="flex flex-col mb-8">
-            <h3 className="text-[#474747] text-base font-bold leading-[128%] mb-2">{data?.systoms_of_poisoning}:</h3>
+            <h3 className="text-[#474747] text-base font-bold leading-[128%] mb-2">
+              {data?.systoms_of_poisoning}:
+            </h3>
             <p className="text-[#474747] text-sm font-normal leading-[168%]">
               {liquidVapouriserdata?.symptomsOfPoisoning}
             </p>
           </div>
           <div className="flex flex-col mb-8">
-            <h3 className="text-[#474747] text-base font-bold leading-[168%] mb-2">{data?.first_aid}:</h3>
+            <h3 className="text-[#474747] text-base font-bold leading-[168%] mb-2">
+              {data?.first_aid}:
+            </h3>
             <ol className="list-decimal ml-4">
-              {
-                liquidVapouriserdata?.FirstAidPoints.map((item: { points: string }, index: number) => (
-                  <li key={index} className="text-[#474747] text-sm font-normal leading-[168%] mb-1">
+              {liquidVapouriserdata?.FirstAidPoints.map(
+                (item: { points: string }, index: number) => (
+                  <li
+                    key={index}
+                    className="text-[#474747] text-sm font-normal leading-[168%] mb-1"
+                  >
                     {item?.points}
                   </li>
-                ))
-              }
+                ),
+              )}
             </ol>
           </div>
           <div className="flex flex-col mb-8">
-            <h3 className="text-[#474747] text-base font-bold leading-[128%] mb-2">{data?.antidote}:</h3>
+            <h3 className="text-[#474747] text-base font-bold leading-[128%] mb-2">
+              {data?.antidote}:
+            </h3>
             <p className="text-[#474747] text-sm font-normal leading-[168%]">
               {liquidVapouriserdata?.antidoteDetails}
             </p>
           </div>
           <div className="flex flex-col mb-8">
-            <h3 className="text-[#474747] text-base font-bold leading-[128%] mb-2">{data?.caution}:</h3>
+            <h3 className="text-[#474747] text-base font-bold leading-[128%] mb-2">
+              {data?.caution}:
+            </h3>
             <p className="text-[#474747] text-sm font-normal leading-[168%]">
               {liquidVapouriserdata?.caution}
             </p>
           </div>
           <div className="flex flex-col mb-8">
-            <h3 className="text-[#474747] text-base font-bold leading-[128%] mb-2">{data?.symbol}:</h3>
+            <h3 className="text-[#474747] text-base font-bold leading-[128%] mb-2">
+              {data?.symbol}:
+            </h3>
             <Image
               src="/images/leaflet-danger-img.png"
               alt=""
@@ -538,23 +670,31 @@ export default function GoodknightFlashDetails() {
               priority
             />
           </div>
-
-
-
         </div>
 
         {/* Right Section */}
         <div className="w-[45%] h-auto max-lg:w-full">
           <div className="bg-[#f6f6f6] p-6 rounded-lg w-full">
             <div className="flex flex-col mb-8">
-              <h6 className="text-[#474747] text-sm font-bold leading-[128%] mb-1">{data?.gtin}: {gtin}</h6>
-              <h6 className="text-[#474747] text-sm font-bold leading-[128%] mb-1">{data?.batchno}: {batch}</h6>
-              <h6 className="text-[#474747] text-sm font-bold leading-[128%] mb-1">{data?.manufacturingDate}: {`${date.slice(0, 2)}/${date.slice(2)}`}</h6>
-              <h6 className="text-[#474747] text-sm font-bold leading-[128%] mb-1">{data?.expiryDate}: Two years from Date of Manufacturing</h6>
+              <h6 className="text-[#474747] text-sm font-bold leading-[128%] mb-1">
+                {data?.gtin}: {gtin}
+              </h6>
+              <h6 className="text-[#474747] text-sm font-bold leading-[128%] mb-1">
+                {data?.batchno}: {batch}
+              </h6>
+              <h6 className="text-[#474747] text-sm font-bold leading-[128%] mb-1">
+                {data?.manufacturingDate}:{" "}
+                {`${date.slice(0, 2)}/${date.slice(2)}`}
+              </h6>
+              <h6 className="text-[#474747] text-sm font-bold leading-[128%] mb-1">
+                {data?.expiryDate}: Two years from Date of Manufacturing
+              </h6>
             </div>
 
             <div className="flex flex-col mb-8">
-              <h3 className="text-[#474747] text-sm font-bold leading-[128%] mb-2.5">{data?.marketedBy}:</h3>
+              <h3 className="text-[#474747] text-sm font-bold leading-[128%] mb-2.5">
+                {data?.marketedBy}:
+              </h3>
               <p className="text-[#474747] text-sm font-normal leading-[168%] mb-1.5">
                 {liquidVapouriserdata?.marketedBy}
               </p>
@@ -575,37 +715,20 @@ export default function GoodknightFlashDetails() {
                 <tbody>
                   <tr className="bg-white">
                     <td className="text-sm px-4 py-3 w-1/2 text-[#474747] border-r border-b border-[#cccccc]">
-                      {
-                        liquidVapouriserdata?.address?.manufacturingAddress?.manufacturingAddressOne
-                      }
-                      {
-                        liquidVapouriserdata?.address?.manufacturingAddress?.manufacturingAddressTwo
-                      }
-                      {
-                        liquidVapouriserdata?.address?.manufacturingAddress?.manufacturingAddressThree
-                      }
-                      {
-                        liquidVapouriserdata?.address?.manufacturingAddress?.manufacturingAddressFour
-                      }
+                      {manufacturingSite}
                     </td>
                     <td className="text-sm px-4 py-3 w-1/2 text-[#474747] flex-1">
-                      {
-                        liquidVapouriserdata?.address?.registrationCertificateNo?.registrationCertificateNoOne
-                      }
-                      {
-                        liquidVapouriserdata?.address?.registrationCertificateNo?.registrationCertificateNoTwo
-                      }{
-                        liquidVapouriserdata?.address?.registrationCertificateNo?.registrationCertificateNoThree
-                      }
+                      {registrationNo}
                     </td>
                   </tr>
                 </tbody>
               </table>
             </div>
-            {
-              liquidVapouriserdata?.pictogramImage?.url &&
+            {liquidVapouriserdata?.pictogramImage?.url && (
               <div className="flex flex-col mb-8">
-                <h4 className="text-[#474747] text-sm font-bold leading-[128%] mb-2.5">{data?.pictograms}:</h4>
+                <h4 className="text-[#474747] text-sm font-bold leading-[128%] mb-2.5">
+                  {data?.pictograms}:
+                </h4>
                 <Image
                   src={liquidVapouriserdata?.pictogramImage?.url}
                   alt={liquidVapouriserdata?.pictogramImage?.alt}
@@ -617,19 +740,34 @@ export default function GoodknightFlashDetails() {
                   priority
                 />
               </div>
-            }
+            )}
             <div className="flex flex-col">
               <p className="text-[#474747] text-sm font-normal leading-[128%] mb-2.5 flex gap-1">
                 <span className="font-bold">{data?.toll_free_number}:</span>
-                <Link href={`tel:${liquidVapouriserdata?.basicDetails?.tollFreeNumber || '18002003445'}`} target="_blank">{liquidVapouriserdata?.basicDetails?.tollFreeNumber}</Link>
+                <Link
+                  href={`tel:${liquidVapouriserdata?.basicDetails?.tollFreeNumber || "18002003445"}`}
+                  target="_blank"
+                >
+                  {liquidVapouriserdata?.basicDetails?.tollFreeNumber}
+                </Link>
               </p>
               <p className="text-[#474747] text-sm font-normal leading-[128%] mb-2.5 flex gap-1">
                 <span className="font-bold">{data?.email}:</span>
-                <Link href={`mailto:${liquidVapouriserdata?.basicDetails?.email || '#'}`} target="_blank">{liquidVapouriserdata?.basicDetails?.email}</Link>
+                <Link
+                  href={`mailto:${liquidVapouriserdata?.basicDetails?.email || "#"}`}
+                  target="_blank"
+                >
+                  {liquidVapouriserdata?.basicDetails?.email}
+                </Link>
               </p>
               <p className="text-[#474747] text-sm font-normal leading-[128%] mb-2.5 flex gap-1">
                 <span className="font-bold">{data?.website}: </span>
-                <Link href={liquidVapouriserdata?.basicDetails?.url || '#'} target="_blank">{liquidVapouriserdata?.basicDetails?.url}</Link>
+                <Link
+                  href={liquidVapouriserdata?.basicDetails?.url || "#"}
+                  target="_blank"
+                >
+                  {liquidVapouriserdata?.basicDetails?.url}
+                </Link>
               </p>
             </div>
           </div>
@@ -654,8 +792,6 @@ export default function GoodknightFlashDetails() {
           </Link>
         ))}
       </div>
-    </div >
-
-
+    </div>
   );
 }

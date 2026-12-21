@@ -151,9 +151,6 @@ export default function Header({
                               <div key={`${index} ${group?.id}`}>
                                 {group?.headersubmenus.map(
                                   (submenu: any, indexed: number) => {
-                                    if (!submenu || typeof submenu !== "object") {
-                                      return null;
-                                    }
                                     const submenuActive =
                                       pathname === submenu?.link;
 
@@ -419,8 +416,7 @@ export default function Header({
                               (group: any, index: number) => (
                                 <div key={`${index} ${group?.id}`}>
                                   {group?.headersubmenus.map(
-                                    (submenu: any, idx: number) =>
-                                      submenu && typeof submenu === "object" && (
+                                    (submenu: any, idx: number) => (
                                       <div
                                         className="ps-3"
                                         key={`${idx} ${submenu?.link}`}

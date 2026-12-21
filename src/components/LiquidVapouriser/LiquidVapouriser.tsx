@@ -1,6 +1,6 @@
 import ErrorBoundary from '../common/ErrorBoundary'
 import NewProductsSection from '../common/NewProduct/NewProductsSection'
-import MosquitoRacquetHero from '../MosquitoRacquetLiquidVaporiser/MosquitoRacquetLiquidVaporiserHero'
+import MosquitoRacquetLiquidVaporiserHero from '../MosquitoRacquetLiquidVaporiser/MosquitoRacquetLiquidVaporiserHero'
 import WhatMosquito from '../MosquitoRacquetLiquidVaporiser/WhatMosquito'
 import ChooseWeapon from './ChooseWeapon'
 
@@ -15,7 +15,7 @@ export default function LiquidVapouriser({ bannerDetails, favoriteSnack, newLaun
     return (
         <main className="flex flex-col w-full relative">
             <ErrorBoundary>
-                <MosquitoRacquetHero data={bannerDetails} />
+                <MosquitoRacquetLiquidVaporiserHero data={bannerDetails} />
             </ErrorBoundary>
             <ErrorBoundary>
                 <WhatMosquito data={favoriteSnack} />

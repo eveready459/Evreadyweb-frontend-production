@@ -1,11 +1,9 @@
 import MosquitoRacquet from '@/components/MosquitoRacquetLiquidVaporiser/MosquitoRacquetLiquidVaporiser'
 import { getMosquitoRacquetPage, getSeoSettings } from '@/lib/api/api.service';
 import ErrorBoundary from '@/components/common/ErrorBoundary';
-
 import type { Metadata } from "next";
 
 export async function generateMetadata(): Promise<Metadata> {
-
   const { data } = await getSeoSettings({ slug: `products/mosquito-racquets/` });
   const seo = data?.docs?.[0];
 
@@ -41,7 +39,7 @@ export default async function page() {
           warrentyFormSection={data?.warrentyFormSection}
           categoryHeadingOne={data?.categoryHeadingOne}
         />
-    </div >
+      </div >
     </ErrorBoundary>
   )
 }

@@ -6,10 +6,8 @@ import { getSeoSettings } from "@/lib/api/api.service";
 import type { Metadata } from "next";
 
 export async function generateMetadata(): Promise<Metadata> {
-
   const { data } = await getSeoSettings({ slug: 'investors/' });
   const seo = data?.docs?.[0];
-
   return {
     title: seo?.metatitle || "Default",
     description: seo?.metadescription || "Default description",

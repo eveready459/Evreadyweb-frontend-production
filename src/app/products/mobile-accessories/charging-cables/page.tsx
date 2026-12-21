@@ -35,7 +35,6 @@ export default async function Page() {
   query.append("limit", "9");
   query.append("category", data?.filters?.productCategory?.id);
   const productsResponse = await getMobileAccessoriesProducts({ params: query.toString() });
-  
   return (
     <div className="flex flex-col w-full">
       <ErrorBoundary>

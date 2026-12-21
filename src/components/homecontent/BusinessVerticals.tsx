@@ -6,6 +6,8 @@ import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 import LexicalViewer from "@/components/common/LexicalViewer";import { motion, Variants } from 'framer-motion';
 import Link from 'next/link';
+const MotionLink = motion(Link);
+
 
 type Content = {
     business: any;
@@ -182,7 +184,7 @@ export default function BusinessVerticals({ business }: Content) {
 
                 {/* BACKGROUND IMAGE ANIMATION */}
                 <div className="absolute inset-0 -z-10 max-md:static max-md:order-1">
-                    <motion.div
+                    <MotionLink
                         key={currentSlide + '-bg'}
                         custom={direction}
                         variants={bgVariants}
@@ -190,30 +192,29 @@ export default function BusinessVerticals({ business }: Content) {
                         whileInView="visible"
                         viewport={{ once: false, amount: 0.3 }}
                         className="w-full h-full relative"
+                        href={mediaItems[currentSlide]?.button1Url}
                     >
-                        <Link href={mediaItems[currentSlide]?.button1Url} className="block w-full h-full relative">
-                            {
-                                mediaItems[currentSlide]?.backgroundImage?.url &&
-                                <Image
-                                    src={mediaItems[currentSlide]?.backgroundImage?.url}
-                                    alt={mediaItems[currentSlide]?.backgroundImage?.alt}
-                                    fill
-                                    className="object-cover bg-center !static max-md:hidden"
-                                    priority
-                                />
-                            }
-                            {
-                                mediaItems[currentSlide]?.mobileBackgroundImage?.url &&
-                                <Image
-                                    src={mediaItems[currentSlide]?.mobileBackgroundImage?.url}
-                                    alt={mediaItems[currentSlide]?.mobileBackgroundImage?.alt}
-                                    fill
-                                    className="object-cover bg-center !static max-md:block hidden w-full !h-[250px]"
-                                    priority
-                                />
-                            }
-                        </Link>
-                    </motion.div>
+                        {
+                            mediaItems[currentSlide]?.backgroundImage?.url &&
+                            <Image
+                                src={mediaItems[currentSlide]?.backgroundImage?.url}
+                                alt={mediaItems[currentSlide]?.backgroundImage?.alt}
+                                fill
+                                className="object-cover bg-center !static max-md:hidden"
+                                priority
+                            />
+                        }
+                        {
+                            mediaItems[currentSlide]?.mobileBackgroundImage?.url &&
+                            <Image
+                                src={mediaItems[currentSlide]?.mobileBackgroundImage?.url}
+                                alt={mediaItems[currentSlide]?.mobileBackgroundImage?.alt}
+                                fill
+                                className="object-cover bg-center !static max-md:block hidden w-full !h-[250px]"
+                                priority
+                            />
+                        }
+                    </MotionLink>
                 </div>
             </div>
         </section>

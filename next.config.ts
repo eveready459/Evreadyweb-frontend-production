@@ -1,10 +1,13 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  allowedDevOrigins: [
+    "nebraska-kde-cloud-attached.trycloudflare.com",
+  ],
   images: {
+
     // remotePatterns: [new URL('https://web-assets-buckets.s3.ap-south-1.amazonaws.com/**')],
     remotePatterns: [new URL('https://cdn.eveready.in/**')],
-
   },
   env: {
     API_ENDPOINT: process.env.API_ENDPOINT,
