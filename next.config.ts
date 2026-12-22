@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
     "nebraska-kde-cloud-attached.trycloudflare.com",
   ],
   images: {
+    unoptimized: process.env.NODE_ENV === "development",
 
     // remotePatterns: [new URL('https://web-assets-buckets.s3.ap-south-1.amazonaws.com/**')],
     remotePatterns: [new URL('https://cdn.eveready.in/**')],

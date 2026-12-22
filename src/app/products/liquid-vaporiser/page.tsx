@@ -27,6 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 export default async function page() {
   const { data } = await getLiquidVapouriserPage();
+  console.log("my liquid data is",data)
   return (
     <ErrorBoundary>
       <div className="flex flex-col w-full">

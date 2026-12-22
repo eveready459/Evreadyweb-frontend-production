@@ -203,7 +203,6 @@
 //   );
 // }
 
-
 "use client";
 
 import Slider from "react-slick";
@@ -215,12 +214,7 @@ import "slick-carousel/slick/slick-theme.css";
 
 import LexicalViewer from "@/components/common/LexicalViewer";
 
-import {
-  motion,
-  Variants,
-  useReducedMotion,
-} from "framer-motion";
-
+import { motion, Variants, useReducedMotion } from "framer-motion";
 
 // =============================================
 // CUSTOM PREVIOUS ARROW
@@ -257,15 +251,9 @@ const CustomPrev = ({ onClick }: any) => (
       max-md:!hidden
     "
   >
-    <Image
-      src="/images/arrow_left.svg"
-      alt=""
-      width={6}
-      height={6}
-    />
+    <Image src="/images/arrow_left.svg" alt="" width={6} height={6} />
   </button>
 );
-
 
 // =============================================
 // CUSTOM NEXT ARROW
@@ -301,27 +289,584 @@ const CustomNext = ({ onClick }: any) => (
       max-md:!hidden
     "
   >
-    <Image
-      src="/images/arrow_right.svg"
-      alt=""
-      width={6}
-      height={6}
-    />
+    <Image src="/images/arrow_right.svg" alt="" width={6} height={6} />
   </button>
 );
-
 
 // =============================================
 // CHOOSE WEAPON COMPONENT
 // =============================================
 
-export default function ChooseWeapon({ data }: any) {
+// export default function ChooseWeapon({ data }: any) {
+//   const reduceMotion = useReducedMotion();
+//   console.log("my cat data is", data);
 
+//   const products = Array.isArray(data?.productsType) ? data.productsType : [];
+
+//   const settings = {
+//     dots: false,
+//     arrows: products.length > 2,
+
+//     nextArrow: <CustomNext />,
+//     prevArrow: <CustomPrev />,
+
+//     infinite: false,
+//     speed: reduceMotion ? 0 : 500,
+
+//     slidesToShow: Math.min(2, products.length || 1),
+//     slidesToScroll: 1,
+
+//     swipe: true,
+//     draggable: true,
+//     touchMove: true,
+
+//     adaptiveHeight: false,
+//     variableWidth: false,
+
+//     responsive: [
+//       {
+//         breakpoint: 768,
+//         settings: "unslick" as const,
+//       },
+//     ],
+//   };
+
+//   // ===========================================
+//   // ANIMATION
+//   // ===========================================
+
+//   const fadeUp: Variants = {
+//     initial: {
+//       opacity: reduceMotion ? 1 : 0,
+//       y: reduceMotion ? 0 : 15,
+//       scale: reduceMotion ? 1 : 0.97,
+//     },
+
+//     hover: {
+//       opacity: 1,
+//       y: 0,
+//       scale: 1,
+
+//       transition: {
+//         duration: reduceMotion ? 0 : 0.4,
+//         ease: "easeOut",
+//       },
+//     },
+//   };
+
+//   if (!products.length) {
+//     return null;
+//   }
+
+//   return (
+//     <section
+//       className="
+//         relative
+//         w-full
+//         min-w-0
+//         max-w-full
+//         bg-white
+//         box-border
+//         [-webkit-text-size-adjust:100%]
+//         [text-size-adjust:100%]
+//       "
+//     >
+//       {/* =====================================
+//           SECTION HEADING
+//       ===================================== */}
+
+//       <div
+//         className="
+//           mx-auto
+//           w-full
+//           max-w-[1920px]
+//           min-w-0
+//           px-4
+//           pt-8
+//           sm:px-6
+//           sm:pt-10
+//           md:px-8
+//           md:pt-12
+//           lg:px-10
+//           lg:pt-14
+//           xl:px-12
+//           xl:pt-[66px]
+//         "
+//       >
+//         <motion.h1
+//           initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+//           whileInView={{
+//             opacity: 1,
+//             y: 0,
+//           }}
+//           transition={{
+//             duration: reduceMotion ? 0 : 0.7,
+//             ease: "easeOut",
+//           }}
+//           viewport={{
+//             once: true,
+//             amount: 0.2,
+//           }}
+//           className="
+//             mx-auto
+//             w-full
+//             max-w-[1500px]
+//             text-center
+//             text-[#ee1c25]
+//             text-[clamp(1.375rem,3.2vw,3.375rem)]
+//             italic
+//             leading-[1.15]
+//             tracking-[-0.01em]
+//             whitespace-normal
+//             break-words
+//           "
+//         >
+//           {data?.categoryHeading}
+//         </motion.h1>
+//       </div>
+
+//       {/* =====================================
+//           RESPONSIVE PRODUCT CONTAINER
+//       ===================================== */}
+
+//       <div
+//         className={`
+//           relative
+//           mx-auto
+//           w-full
+//           min-w-0
+//           max-w-[1920px]
+//           px-3
+//           pb-5
+//           pt-6
+//           sm:px-5
+//           md:px-6
+//           lg:px-8
+//           xl:px-10
+
+//           ${products.length > 2 ? "md:pt-[80px]" : "md:pt-8 lg:pt-10"}
+
+//           [&_.slick-list]:min-w-0
+//           [&_.slick-list]:overflow-hidden
+//           [&_.slick-track]:flex
+//           [&_.slick-slide]:h-auto
+//           [&_.slick-slide>div]:h-full
+//         `}
+//       >
+//         <Slider
+//           {...settings}
+//           className="
+//             relative
+//             w-full
+//             min-w-0
+//             max-md:!grid
+//             max-md:!grid-cols-2
+//             max-md:gap-2
+//             max-[359px]:!grid-cols-1
+//           "
+//         >
+//           {products.map((item: any, index: number) => {
+//             const desktopBg = item?.bgImage?.url
+//               ? item.bgImage
+//               : item?.mobileBgImage;
+
+//             const mobileBg = item?.mobileBgImage?.url
+//               ? item.mobileBgImage
+//               : item?.bgImage;
+
+//             return (
+//               <motion.div
+//                 key={item?.id ?? index}
+//                 initial={reduceMotion ? false : { opacity: 0, y: 25 }}
+//                 whileInView={{
+//                   opacity: 1,
+//                   y: 0,
+//                 }}
+//                 transition={{
+//                   duration: reduceMotion ? 0 : 0.5,
+//                   ease: "easeOut",
+//                   delay: reduceMotion ? 0 : Math.min(index * 0.1, 0.3),
+//                 }}
+//                 viewport={{
+//                   once: true,
+//                   amount: 0.1,
+//                 }}
+//                 className="
+//                   h-full
+//                   w-full
+//                   min-w-0
+//                   px-0
+//                   md:px-2
+//                   lg:px-3
+//                 "
+//               >
+//                 {/* ===========================
+//                     RESPONSIVE PRODUCT CARD
+//                 =========================== */}
+
+//                 <motion.div
+//                   initial="initial"
+//                   whileHover="hover"
+//                   whileFocus="hover"
+//                   className="
+//                     group
+//                     relative
+//                     isolate
+//                     w-full
+//                     min-w-0
+//                     overflow-hidden
+//                     bg-[#742020]
+
+//                     aspect-[4/5]
+//                     md:aspect-[16/10]
+//                     xl:aspect-[16/9]
+
+//                     md:max-h-[450px]
+//                     2xl:max-h-[520px]
+//                   "
+//                 >
+//                   {/* =========================
+//                       DESKTOP BACKGROUND
+//                   ========================= */}
+
+//                   {desktopBg?.url && (
+//                     <div
+//                       className="
+//                         absolute
+//                         inset-0
+//                         !hidden
+//                         md:!block
+//                       "
+//                     >
+//                       <Image
+//                         src={desktopBg.url}
+//                         alt={desktopBg.alt || "Eveready product"}
+//                         fill
+//                         sizes="(min-width: 1920px) 960px, 50vw"
+//                         className="
+//                           !h-full
+//                           !w-full
+//                           object-cover
+//                           object-center
+//                         "
+//                       />
+//                     </div>
+//                   )}
+
+//                   {/* =========================
+//                       MOBILE BACKGROUND
+//                   ========================= */}
+
+//                   {mobileBg?.url && (
+//                     <div
+//                       className="
+//                         absolute
+//                         inset-0
+//                         !block
+//                         md:!hidden
+//                       "
+//                     >
+//                       <Image
+//                         src={mobileBg.url}
+//                         alt={mobileBg.alt || "Eveready product"}
+//                         fill
+//                         sizes="(max-width: 359px) 100vw, 50vw"
+//                         className="
+//                           !h-full
+//                           !w-full
+//                           object-cover
+//                           object-center
+//                         "
+//                       />
+//                     </div>
+//                   )}
+
+//                   {/* =========================
+//                       LOGO AND PRODUCT TITLE
+//                   ========================= */}
+
+//                   <div
+//                     className="
+//                       pointer-events-none
+//                       relative
+//                       z-10
+//                       flex
+//                       w-full
+//                       min-w-0
+//                       flex-col
+//                       items-start
+//                       gap-1.5
+//                       p-2.5
+//                       sm:gap-2
+//                       sm:p-4
+//                       md:p-4
+//                       lg:p-5
+//                       xl:p-7
+//                       2xl:p-8
+//                     "
+//                   >
+//                     {item?.logoImage?.url && (
+//                       <Image
+//                         src={item.logoImage.url}
+//                         alt={item.logoImage.alt || "Eveready Ultima"}
+//                         width={132}
+//                         height={72}
+//                         className="
+//                           block
+//                           h-auto
+//                           w-[60px]
+//                           max-w-full
+//                           sm:w-[85px]
+//                           md:w-[90px]
+//                           lg:w-[110px]
+//                           xl:w-[132px]
+//                           object-contain
+//                         "
+//                       />
+//                     )}
+
+//                     <div
+//                       className="
+//                         w-full
+//                         min-w-0
+//                        max-w-[80%]
+//                        md:max-w-[70%]
+//     lg:max-w-[65%]
+//     text-white
+//     italic
+//     leading-[1.15]
+//     tracking-[-0.02em]
+//     whitespace-normal
+//     break-words
+
+//     [&_h2]:text-[clamp(1.5rem,5.5vw,2.20rem)]
+//     [&_h2]:font-bold
+//     [&_h2]:italic
+//     [&_h2]:leading-[1.15]
+//     [&_h2]:m-0
+//     [&_h2]:mb-0
+
+//     [&_p]:text-[clamp(0.75rem,2.1vw,1.2rem)]
+//     [&_p]:font-normal
+//     [&_p]:italic
+//     [&_p]:leading-[1.3]
+//     [&_p]:m-0
+//                       "
+//                     >
+//                       <LexicalViewer value={item?.categoryTypeName} />
+//                     </div>
+//                   </div>
+
+//                   {/* =========================
+//                       DESKTOP HOVER OVERLAY
+//                   ========================= */}
+
+//                   <motion.div
+//                     variants={fadeUp}
+//                     className="
+//                       absolute
+//                       inset-0
+//                       z-30
+//                       hidden
+//                       p-3
+//                       lg:p-4
+//                       xl:p-5
+//                       2xl:p-6
+
+//                       lg:[@media(hover:hover)_and_(pointer:fine)]:block
+
+//                       pointer-events-none
+//                       group-hover:pointer-events-auto
+//                       group-focus-within:pointer-events-auto
+//                     "
+//                   >
+//                     <div
+//                       className="
+//                         grid
+//                         h-full
+//                         w-full
+//                         min-w-0
+//                         grid-cols-[minmax(0,3fr)_minmax(0,2fr)]
+//                         items-center
+//                         gap-3
+//                         xl:gap-4
+//                         2xl:gap-6
+
+//                         bg-white/90
+//                         backdrop-blur-md
+
+//                         p-3
+//                         lg:p-4
+//                         xl:p-5
+//                         2xl:p-6
+//                       "
+//                     >
+//                       {/* Overlay Content */}
+
+//                       <div
+//                         className="
+//                           flex
+//                           h-full
+//                           min-h-0
+//                           min-w-0
+//                           flex-col
+//                           justify-between
+//                           gap-2
+//                           overflow-y-auto
+//                         "
+//                       >
+//                         <div className="min-w-0">
+//                           <motion.div
+//                             variants={fadeUp}
+//                             className="
+//                               mb-2
+//                               text-[#ee1c25]
+//                               italic
+//                               text-[clamp(1rem,1.6vw,1.875rem)]
+//                               leading-[1.15]
+//                               tracking-[-0.02em]
+//                               break-words
+//                             "
+//                           >
+//                             <LexicalViewer value={item?.categoryTypeName} />
+//                           </motion.div>
+
+//                           <motion.p
+//                             variants={fadeUp}
+//                             className="
+//                               text-[#484848]
+//                               text-[clamp(0.75rem,0.95vw,1rem)]
+//                               leading-relaxed
+//                               font-normal
+//                               break-words
+//                               line-clamp-4
+//                               xl:line-clamp-6
+//                             "
+//                           >
+//                             {item?.typeDescription}
+//                           </motion.p>
+//                         </div>
+
+//                         {/* Product Button */}
+
+//                         {item?.link && (
+//                           <Link
+//                             href={item.link}
+//                             target={item.linkType ? "_self" : "_blank"}
+//                             rel={
+//                               item.linkType ? undefined : "noopener noreferrer"
+//                             }
+//                             className="
+//                               inline-flex
+//                               w-full
+//                               min-h-[36px]
+//                               shrink-0
+//                               items-center
+//                               gap-2
+//                               xl:gap-3
+//                               text-[#ee1c25]
+//                               text-xs
+//                               xl:text-sm
+//                               2xl:text-base
+//                               font-bold
+//                               leading-tight
+//                               break-words
+//                             "
+//                           >
+//                             <span className="min-w-0">{item.button}</span>
+
+//                             <Image
+//                               src="/images/long-arrow.svg"
+//                               alt=""
+//                               width={36}
+//                               height={20}
+//                               className="
+//                                 h-auto
+//                                 w-6
+//                                 xl:w-8
+//                                 2xl:w-9
+//                                 shrink-0
+//                               "
+//                             />
+//                           </Link>
+//                         )}
+//                       </div>
+
+//                       {/* Overlay Product Image */}
+
+//                       <motion.div
+//                         variants={fadeUp}
+//                         className="
+//                           relative
+//                           flex
+//                           h-full
+//                           min-h-0
+//                           min-w-0
+//                           items-center
+//                           justify-center
+//                         "
+//                       >
+//                         {item?.categoryImage?.url && (
+//                           <Image
+//                             src={item.categoryImage.url}
+//                             alt={item.categoryImage.alt || "Eveready product"}
+//                             fill
+//                             sizes="20vw"
+//                             className="
+//                               object-conver
+//                               object-center
+//                             "
+//                           />
+//                         )}
+//                       </motion.div>
+//                     </div>
+//                   </motion.div>
+
+//                   {/* =========================
+//                       FULL CARD PRODUCT LINK
+//                   ========================= */}
+
+//                   {item?.link && (
+//                     <Link
+//                       href={item.link}
+//                       target={item.linkType ? "_self" : "_blank"}
+//                       rel={item.linkType ? undefined : "noopener noreferrer"}
+//                       className="
+//                         absolute
+//                         inset-0
+//                         z-20
+//                         block
+//                         cursor-pointer
+//                         focus-visible:outline-2
+//                         focus-visible:outline-red-600
+//                         focus-visible:outline-offset-[-2px]
+//                       "
+//                     >
+//                       <span className="sr-only">
+//                         {item.button || "Explore More"}
+//                       </span>
+//                     </Link>
+//                   )}
+//                 </motion.div>
+//               </motion.div>
+//             );
+//           })}
+//         </Slider>
+//       </div>
+//     </section>
+//   );
+// }
+
+// Replacement for the existing ChooseWeapon function.
+// Keep the imports and CustomNext / CustomPrev definitions in your current file.
+// Uses Tailwind CSS v4 class names (wrap-break-word, aspect-4/5).
+// Slick base and theme styles must already be loaded in the frontend.
+// If Variants was imported solely for this function, remove that unused import.
+
+export default function ChooseWeapon({ data }: any) {
   const reduceMotion = useReducedMotion();
 
-  const products = Array.isArray(data?.productsType)
-    ? data.productsType
-    : [];
+  const products = Array.isArray(data?.productsType) ? data.productsType : [];
 
   const settings = {
     dots: false,
@@ -336,7 +881,9 @@ export default function ChooseWeapon({ data }: any) {
     slidesToShow: Math.min(2, products.length || 1),
     slidesToScroll: 1,
 
+    accessibility: true,
     swipe: true,
+    swipeToSlide: true,
     draggable: true,
     touchMove: true,
 
@@ -345,41 +892,24 @@ export default function ChooseWeapon({ data }: any) {
 
     responsive: [
       {
-        breakpoint: 768,
-        settings: "unslick" as const,
+        breakpoint: 767,
+        settings: {
+          slidesToShow: 1,
+          slidesToScroll: 1,
+          arrows: products.length > 1,
+          dots: products.length > 1,
+          infinite: false,
+          swipe: true,
+          draggable: true,
+          touchMove: true,
+        },
       },
     ],
   };
 
-
-  // ===========================================
-  // ANIMATION
-  // ===========================================
-
-  const fadeUp: Variants = {
-    initial: {
-      opacity: reduceMotion ? 1 : 0,
-      y: reduceMotion ? 0 : 15,
-      scale: reduceMotion ? 1 : 0.97,
-    },
-
-    hover: {
-      opacity: 1,
-      y: 0,
-      scale: 1,
-
-      transition: {
-        duration: reduceMotion ? 0 : 0.4,
-        ease: "easeOut",
-      },
-    },
-  };
-
-
   if (!products.length) {
     return null;
   }
-
 
   return (
     <section
@@ -394,7 +924,6 @@ export default function ChooseWeapon({ data }: any) {
         [text-size-adjust:100%]
       "
     >
-
       {/* =====================================
           SECTION HEADING
       ===================================== */}
@@ -403,7 +932,7 @@ export default function ChooseWeapon({ data }: any) {
         className="
           mx-auto
           w-full
-          max-w-[1920px]
+          max-w-480
           min-w-0
           px-4
           pt-8
@@ -414,16 +943,11 @@ export default function ChooseWeapon({ data }: any) {
           lg:px-10
           lg:pt-14
           xl:px-12
-          xl:pt-[66px]
+          xl:pt-16.5
         "
       >
-
         <motion.h1
-          initial={
-            reduceMotion
-              ? false
-              : { opacity: 0, y: 20 }
-          }
+          initial={reduceMotion ? false : { opacity: 0, y: 20 }}
           whileInView={{
             opacity: 1,
             y: 0,
@@ -439,7 +963,7 @@ export default function ChooseWeapon({ data }: any) {
           className="
             mx-auto
             w-full
-            max-w-[1500px]
+            max-w-375
             text-center
             text-[#ee1c25]
             text-[clamp(1.375rem,3.2vw,3.375rem)]
@@ -447,14 +971,12 @@ export default function ChooseWeapon({ data }: any) {
             leading-[1.15]
             tracking-[-0.01em]
             whitespace-normal
-            break-words
+            wrap-break-word
           "
         >
           {data?.categoryHeading}
         </motion.h1>
-
       </div>
-
 
       {/* =====================================
           RESPONSIVE PRODUCT CONTAINER
@@ -466,44 +988,38 @@ export default function ChooseWeapon({ data }: any) {
           mx-auto
           w-full
           min-w-0
-          max-w-[1920px]
+          max-w-480
           px-3
           pb-5
-          pt-6
           sm:px-5
           md:px-6
           lg:px-8
           xl:px-10
 
-          ${
-            products.length > 2
-              ? "md:pt-[80px]"
-              : "md:pt-8 lg:pt-10"
-          }
+          ${products.length > 1 ? "pt-16" : "pt-6"}
+          ${products.length > 2 ? "md:pt-20" : "md:pt-8 lg:pt-10"}
 
           [&_.slick-list]:min-w-0
           [&_.slick-list]:overflow-hidden
+          [&_.slick-list]:touch-pan-y
           [&_.slick-track]:flex
           [&_.slick-slide]:h-auto
+          [&_.slick-slide]:shrink-0
           [&_.slick-slide>div]:h-full
+          [&_.slick-dots]:static
+          [&_.slick-dots]:mt-3
+          [&_.slick-dots]:mb-0
         `}
       >
-
         <Slider
           {...settings}
           className="
             relative
             w-full
             min-w-0
-            max-md:!grid
-            max-md:!grid-cols-2
-            max-md:gap-2
-            max-[359px]:!grid-cols-1
           "
         >
-
           {products.map((item: any, index: number) => {
-
             const desktopBg = item?.bgImage?.url
               ? item.bgImage
               : item?.mobileBgImage;
@@ -513,34 +1029,22 @@ export default function ChooseWeapon({ data }: any) {
               : item?.bgImage;
 
             return (
-
               <motion.div
                 key={item?.id ?? index}
-
-                initial={
-                  reduceMotion
-                    ? false
-                    : { opacity: 0, y: 25 }
-                }
-
+                initial={reduceMotion ? false : { opacity: 0, y: 25 }}
                 whileInView={{
                   opacity: 1,
                   y: 0,
                 }}
-
                 transition={{
                   duration: reduceMotion ? 0 : 0.5,
                   ease: "easeOut",
-                  delay: reduceMotion
-                    ? 0
-                    : Math.min(index * 0.1, 0.3),
+                  delay: reduceMotion ? 0 : Math.min(index * 0.1, 0.3),
                 }}
-
                 viewport={{
                   once: true,
                   amount: 0.1,
                 }}
-
                 className="
                   h-full
                   w-full
@@ -550,17 +1054,11 @@ export default function ChooseWeapon({ data }: any) {
                   lg:px-3
                 "
               >
-
                 {/* ===========================
                     RESPONSIVE PRODUCT CARD
                 =========================== */}
 
                 <motion.div
-
-                  initial="initial"
-                  whileHover="hover"
-                  whileFocus="hover"
-
                   className="
                     group
                     relative
@@ -570,15 +1068,14 @@ export default function ChooseWeapon({ data }: any) {
                     overflow-hidden
                     bg-[#742020]
 
-                    aspect-[4/5]
-                    md:aspect-[16/10]
-                    xl:aspect-[16/9]
+                    aspect-4/5
+                    md:aspect-16/10
+                    xl:aspect-video
 
-                    md:max-h-[450px]
-                    2xl:max-h-[520px]
+                    md:max-h-112.5
+                    2xl:max-h-130
                   "
                 >
-
                   {/* =========================
                       DESKTOP BACKGROUND
                   ========================= */}
@@ -588,28 +1085,24 @@ export default function ChooseWeapon({ data }: any) {
                       className="
                         absolute
                         inset-0
-                        !hidden
-                        md:!block
+                        hidden
+                        md:block
                       "
                     >
                       <Image
                         src={desktopBg.url}
-                        alt={
-                          desktopBg.alt ||
-                          "Eveready product"
-                        }
+                        alt={desktopBg.alt || "Eveready product"}
                         fill
                         sizes="(min-width: 1920px) 960px, 50vw"
                         className="
-                          !h-full
-                          !w-full
-                          object-contain
+                          h-full
+                          w-full
+                          object-cover
                           object-center
                         "
                       />
                     </div>
                   )}
-
 
                   {/* =========================
                       MOBILE BACKGROUND
@@ -620,28 +1113,24 @@ export default function ChooseWeapon({ data }: any) {
                       className="
                         absolute
                         inset-0
-                        !block
-                        md:!hidden
+                        block
+                        md:hidden
                       "
                     >
                       <Image
                         src={mobileBg.url}
-                        alt={
-                          mobileBg.alt ||
-                          "Eveready product"
-                        }
+                        alt={mobileBg.alt || "Eveready product"}
                         fill
-                        sizes="(max-width: 359px) 100vw, 50vw"
+                        sizes="100vw"
                         className="
-                          !h-full
-                          !w-full
-                          object-contain
+                          h-full
+                          w-full
+                          object-cover
                           object-center
                         "
                       />
                     </div>
                   )}
-
 
                   {/* =========================
                       LOGO AND PRODUCT TITLE
@@ -661,31 +1150,26 @@ export default function ChooseWeapon({ data }: any) {
                       p-2.5
                       sm:gap-2
                       sm:p-4
-                      md:p-4
                       lg:p-5
                       xl:p-7
                       2xl:p-8
                     "
                   >
-
                     {item?.logoImage?.url && (
                       <Image
                         src={item.logoImage.url}
-                        alt={
-                          item.logoImage.alt ||
-                          "Eveready Ultima"
-                        }
+                        alt={item.logoImage.alt || "Eveready Ultima"}
                         width={132}
                         height={72}
                         className="
                           block
                           h-auto
-                          w-[60px]
+                          w-15
                           max-w-full
-                          sm:w-[85px]
-                          md:w-[90px]
-                          lg:w-[110px]
-                          xl:w-[132px]
+                          sm:w-21.25
+                          md:w-22.5
+                          lg:w-27.5
+                          xl:w-33
                           object-contain
                         "
                       />
@@ -700,37 +1184,47 @@ export default function ChooseWeapon({ data }: any) {
                         lg:max-w-[65%]
                         text-white
                         italic
-                        text-[clamp(0.75rem,1.65vw,1.875rem)]
-                        leading-[1.15]
+                        leading-tight
                         tracking-[-0.02em]
                         whitespace-normal
-                        break-words
+                        wrap-break-word
+
+                        [&_h1]:m-0
+                        [&_h1]:text-[clamp(1.5rem,3.5vw,2.2rem)]
+                        [&_h1]:font-bold
+                        [&_h1]:leading-[1.05]
+
+                        [&_h2]:m-0
+                        [&_h2]:text-[clamp(1.5rem,3.5vw,2.2rem)]
+                        [&_h2]:font-bold
+                        [&_h2]:leading-[1.05]
 
                         [&_p]:m-0
-                        [&_p]:leading-[1.15]
+                        [&_p]:text-[clamp(0.75rem,1.5vw,1.2rem)]
+                        [&_p]:font-normal
+                        [&_p]:leading-[1.1]
                       "
                     >
-                      <LexicalViewer
-                        value={item?.categoryTypeName}
-                      />
+                      <LexicalViewer value={item?.categoryTypeName} />
                     </div>
-
                   </div>
-
 
                   {/* =========================
                       DESKTOP HOVER OVERLAY
                   ========================= */}
 
                   <motion.div
-
-                    variants={fadeUp}
-
                     className="
+                      invisible
                       absolute
                       inset-0
                       z-30
                       hidden
+                      opacity-0
+                      translate-y-2
+                      transition-[opacity,translate]
+                      duration-300
+                      motion-reduce:transition-none
                       p-3
                       lg:p-4
                       xl:p-5
@@ -739,11 +1233,16 @@ export default function ChooseWeapon({ data }: any) {
                       lg:[@media(hover:hover)_and_(pointer:fine)]:block
 
                       pointer-events-none
+                      group-hover:visible
+                      group-hover:opacity-100
+                      group-hover:translate-y-0
                       group-hover:pointer-events-auto
+                      group-focus-within:visible
+                      group-focus-within:opacity-100
+                      group-focus-within:translate-y-0
                       group-focus-within:pointer-events-auto
                     "
                   >
-
                     <div
                       className="
                         grid
@@ -751,7 +1250,9 @@ export default function ChooseWeapon({ data }: any) {
                         w-full
                         min-w-0
                         grid-cols-[minmax(0,3fr)_minmax(0,2fr)]
-                        items-center
+                        grid-rows-[minmax(0,1fr)]
+                        items-stretch
+                        overflow-hidden
                         gap-3
                         xl:gap-4
                         2xl:gap-6
@@ -765,8 +1266,7 @@ export default function ChooseWeapon({ data }: any) {
                         2xl:p-6
                       "
                     >
-
-                      {/* Overlay Content */}
+                      {/* Overlay Content: compact stack, no inner scrollbar */}
 
                       <div
                         className="
@@ -775,70 +1275,97 @@ export default function ChooseWeapon({ data }: any) {
                           min-h-0
                           min-w-0
                           flex-col
-                          justify-between
-                          gap-2
-                          overflow-y-auto
+                          items-start
+                          justify-start
+                          gap-1.5
+                          overflow-hidden
                         "
                       >
+                        <motion.div
+                          className="
+                            w-full
+                            min-w-0
+                            shrink-0
+                            h-auto!
+                            min-h-0!
+                            m-0!
+                            p-0!
+                            text-[#ee1c25]
+                            italic
+                            text-[clamp(1rem,1.6vw,1.875rem)]
+                            leading-[1.1]
+                            tracking-[-0.02em]
+                            wrap-break-word
 
-                        <div className="min-w-0">
+                            [&_div]:m-0!
+                            [&_div]:p-0!
+                            [&_div]:h-auto!
+                            [&_div]:min-h-0!
+                            [&_div]:gap-0!
+                            [&_div]:space-y-0!
+                            [&_div]:justify-start!
 
-                          <motion.div
-                            variants={fadeUp}
-                            className="
-                              mb-2
-                              text-[#ee1c25]
-                              italic
-                              text-[clamp(1rem,1.6vw,1.875rem)]
-                              leading-[1.15]
-                              tracking-[-0.02em]
-                              break-words
-                            "
-                          >
-                            <LexicalViewer
-                              value={
-                                item?.categoryTypeName
-                              }
-                            />
-                          </motion.div>
+                            [&_h1]:m-0!
+                            [&_h1]:p-0!
+                            [&_h1]:font-bold
+                            [&_h1]:text-[clamp(1rem,1.6vw,1.875rem)]
+                            [&_h1]:leading-[1.1]!
 
-                          <motion.p
-                            variants={fadeUp}
-                            className="
-                              text-[#484848]
-                              text-[clamp(0.75rem,0.95vw,1rem)]
-                              leading-relaxed
-                              font-normal
-                              break-words
-                              line-clamp-4
-                              xl:line-clamp-6
-                            "
-                          >
-                            {item?.typeDescription}
-                          </motion.p>
+                            [&_h2]:m-0!
+                            [&_h2]:p-0!
+                            [&_h2]:font-bold
+                            [&_h2]:text-[clamp(1rem,1.6vw,1.875rem)]
+                            [&_h2]:leading-[1.1]!
 
-                        </div>
+                            [&_p]:m-0!
+                            [&_p]:p-0!
+                            [&_p]:h-auto!
+                            [&_p]:min-h-0!
+                            [&_p]:text-[0.8em]
+                            [&_p]:font-normal
+                            [&_p]:leading-[1.15]!
+                            [&_p:empty]:hidden
+                            [&_p:has(>br:only-child)]:hidden
+                          "
+                        >
+                          <LexicalViewer value={item?.categoryTypeName} />
+                        </motion.div>
 
+                        <motion.p
+                          className="
+                            w-full
+                            min-w-0
+                            min-h-0!
+                            h-auto!
+                            shrink
+                            m-0!
+                            p-0!
+                            overflow-hidden
+                            text-[#484848]
+                            text-[clamp(0.75rem,0.95vw,1rem)]
+                            leading-[1.35]!
+                            font-normal
+                            wrap-break-word
+                            line-clamp-4
+                            xl:line-clamp-6
+                          "
+                        >
+                          {item?.typeDescription}
+                        </motion.p>
 
                         {/* Product Button */}
 
                         {item?.link && (
                           <Link
                             href={item.link}
-                            target={
-                              item.linkType
-                                ? "_self"
-                                : "_blank"
-                            }
+                            target={item.linkType ? "_self" : "_blank"}
                             rel={
-                              item.linkType
-                                ? undefined
-                                : "noopener noreferrer"
+                              item.linkType ? undefined : "noopener noreferrer"
                             }
                             className="
                               inline-flex
                               w-full
-                              min-h-[36px]
+                              min-h-8
                               shrink-0
                               items-center
                               gap-2
@@ -849,13 +1376,10 @@ export default function ChooseWeapon({ data }: any) {
                               2xl:text-base
                               font-bold
                               leading-tight
-                              break-words
+                              wrap-break-word
                             "
                           >
-
-                            <span className="min-w-0">
-                              {item.button}
-                            </span>
+                            <span className="min-w-0">{item.button}</span>
 
                             <Image
                               src="/images/long-arrow.svg"
@@ -870,17 +1394,13 @@ export default function ChooseWeapon({ data }: any) {
                                 shrink-0
                               "
                             />
-
                           </Link>
                         )}
-
                       </div>
-
 
                       {/* Overlay Product Image */}
 
                       <motion.div
-                        variants={fadeUp}
                         className="
                           relative
                           flex
@@ -891,14 +1411,10 @@ export default function ChooseWeapon({ data }: any) {
                           justify-center
                         "
                       >
-
                         {item?.categoryImage?.url && (
                           <Image
                             src={item.categoryImage.url}
-                            alt={
-                              item.categoryImage.alt ||
-                              "Eveready product"
-                            }
+                            alt={item.categoryImage.alt || "Eveready product"}
                             fill
                             sizes="20vw"
                             className="
@@ -907,13 +1423,9 @@ export default function ChooseWeapon({ data }: any) {
                             "
                           />
                         )}
-
                       </motion.div>
-
                     </div>
-
                   </motion.div>
-
 
                   {/* =========================
                       FULL CARD PRODUCT LINK
@@ -922,16 +1434,8 @@ export default function ChooseWeapon({ data }: any) {
                   {item?.link && (
                     <Link
                       href={item.link}
-                      target={
-                        item.linkType
-                          ? "_self"
-                          : "_blank"
-                      }
-                      rel={
-                        item.linkType
-                          ? undefined
-                          : "noopener noreferrer"
-                      }
+                      target={item.linkType ? "_self" : "_blank"}
+                      rel={item.linkType ? undefined : "noopener noreferrer"}
                       className="
                         absolute
                         inset-0
@@ -940,7 +1444,7 @@ export default function ChooseWeapon({ data }: any) {
                         cursor-pointer
                         focus-visible:outline-2
                         focus-visible:outline-red-600
-                        focus-visible:outline-offset-[-2px]
+                        focus-visible:-outline-offset-2
                       "
                     >
                       <span className="sr-only">
@@ -948,19 +1452,13 @@ export default function ChooseWeapon({ data }: any) {
                       </span>
                     </Link>
                   )}
-
                 </motion.div>
-
               </motion.div>
-
             );
-
           })}
-
         </Slider>
-
       </div>
-
     </section>
   );
 }
+
